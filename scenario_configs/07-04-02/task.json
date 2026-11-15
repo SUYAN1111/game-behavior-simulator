@@ -1,0 +1,107 @@
+{
+  "task_id": "T02",
+  "task_name": "地心引导",
+  "prerequisite": {
+    "task_id": "T01",
+    "status": "completed"
+  },
+  "progress": {
+    "key": "core_level",
+    "initial_value": 1,
+    "target_value": 8,
+    "step_increment": 1
+  },
+  "level_upgrades": [
+    {
+      "from_level": 1,
+      "to_level": 2,
+      "work_seconds": {
+        "distribution": "triangular",
+        "min": 60,
+        "mode": 120,
+        "max": 210
+      }
+    },
+    {
+      "from_level": 2,
+      "to_level": 3,
+      "work_seconds": {
+        "distribution": "triangular",
+        "min": 90,
+        "mode": 180,
+        "max": 300
+      }
+    },
+    {
+      "from_level": 3,
+      "to_level": 4,
+      "work_seconds": {
+        "distribution": "triangular",
+        "min": 120,
+        "mode": 240,
+        "max": 390
+      }
+    },
+    {
+      "from_level": 4,
+      "to_level": 5,
+      "work_seconds": {
+        "distribution": "triangular",
+        "min": 150,
+        "mode": 300,
+        "max": 480
+      }
+    },
+    {
+      "from_level": 5,
+      "to_level": 6,
+      "work_seconds": {
+        "distribution": "triangular",
+        "min": 180,
+        "mode": 360,
+        "max": 570
+      }
+    },
+    {
+      "from_level": 6,
+      "to_level": 7,
+      "work_seconds": {
+        "distribution": "triangular",
+        "min": 240,
+        "mode": 450,
+        "max": 690
+      }
+    },
+    {
+      "from_level": 7,
+      "to_level": 8,
+      "work_seconds": {
+        "distribution": "triangular",
+        "min": 300,
+        "mode": 600,
+        "max": 900
+      }
+    }
+  ],
+  "work_segments": {
+    "distribution": "triangular",
+    "min_seconds": 45,
+    "mode_seconds": 120,
+    "max_seconds": 300,
+    "persist_partial_work": true,
+    "partial_event_name": "ActionPerformed",
+    "partial_action_id": "task_work_segment"
+  },
+  "eligible_session_actions": [
+    "advance_mainline",
+    "end_session"
+  ],
+  "optional_actions_source": "activity_registry",
+  "completion": {
+    "progress_key": "core_level",
+    "target_value": 8,
+    "event_name": "TaskComplete",
+    "next_task": "T03",
+    "next_task_status": "available"
+  }
+}

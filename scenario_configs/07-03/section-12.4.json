@@ -1,0 +1,63 @@
+{
+  "decision_id": "session_action",
+  "model": "softmax",
+  "temperature": 1,
+  "actions": {
+    "advance_mainline": {
+      "base_score": 0.4,
+      "trait_weights": {
+        "goal_orientation": 1.4,
+        "engagement": 0.7,
+        "patience": 0.15
+      },
+      "context_weights": {
+        "fatigue": -0.5,
+        "progress_near_completion": 0.6,
+        "wait_pressure": -0.55
+      }
+    },
+    "explore_optional": {
+      "base_score": -0.15,
+      "trait_weights": {
+        "exploration_preference": 1.6,
+        "engagement": 0.3
+      },
+      "context_weights": {
+        "fatigue": -0.5
+      }
+    },
+    "social_optional": {
+      "base_score": -0.4,
+      "trait_weights": {
+        "social_preference": 1.7,
+        "engagement": 0.25
+      },
+      "context_weights": {
+        "fatigue": -0.4
+      }
+    },
+    "wait": {
+      "base_score": -0.55,
+      "trait_weights": {
+        "patience": 1,
+        "engagement": 0.35
+      },
+      "context_weights": {
+        "wait_pressure": -0.75,
+        "recent_frustration": -0.35
+      }
+    },
+    "end_session": {
+      "base_score": -1,
+      "trait_weights": {
+        "engagement": -0.8,
+        "patience": -0.35
+      },
+      "context_weights": {
+        "fatigue": 1.4,
+        "remaining_time_ratio": -1.2,
+        "recent_frustration": 0.85
+      }
+    }
+  }
+}

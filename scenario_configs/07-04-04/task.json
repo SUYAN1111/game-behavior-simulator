@@ -1,0 +1,56 @@
+{
+  "task_id": "T04",
+  "task_name": "派对教学",
+  "prerequisite": {
+    "task_id": "T03",
+    "status": "completed"
+  },
+  "schedule": {
+    "timezone": "Asia/Shanghai",
+    "daytime_start_times": [
+      "12:00",
+      "15:00",
+      "18:00"
+    ],
+    "evening": {
+      "start": "19:00",
+      "last_start": "22:40",
+      "interval_minutes": 20
+    },
+    "party_duration_seconds": 900
+  },
+  "registration": {
+    "action_id": "party_signup",
+    "target_type": "party_slot",
+    "action_seconds": 5,
+    "max_advance_minutes": 180,
+    "max_active_registrations": 1,
+    "entry_mode": "scheduled_auto",
+    "entry_min_remaining_seconds": 60
+  },
+  "waiting": {
+    "model_ref": "party_wait",
+    "max_wait_step_seconds": 600,
+    "event_action_id": "wait_segment"
+  },
+  "participation": {
+    "model_ref": "party_leave",
+    "leave_check_interval_seconds": 300,
+    "completed_end_reason": "completed",
+    "early_leave_end_reason": "left"
+  },
+  "progress_ratio": {
+    "not_started": 0,
+    "in_progress_unregistered": 0,
+    "registered": 0.25,
+    "participating": 0.75,
+    "retry_required": 0,
+    "completed": 1
+  },
+  "completion": {
+    "condition": "tutorial_party_normal_settlement",
+    "event_name": "TaskComplete",
+    "next_task": "T05",
+    "next_task_status": "available"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "task_id": "T05",
+  "task_name": "农场教学",
+  "prerequisite": {
+    "task_id": "T04",
+    "status": "completed"
+  },
+  "tutorial_crop": {
+    "crop_id": "wheat",
+    "activity_context": "task",
+    "task_id": "T05",
+    "crop_cycles_required": 1,
+    "natural_growth_seconds": 86400
+  },
+  "planting": {
+    "event_name": "PlantResult",
+    "duration_seconds": {
+      "distribution": "triangular",
+      "min": 15,
+      "mode": 30,
+      "max": 60
+    }
+  },
+  "acceleration": {
+    "enabled": true,
+    "model_ref": "farm_boost",
+    "tutorial_prompt_delay_seconds": 300,
+    "initial_tutorial_uses": 1,
+    "max_uses_per_crop_cycle": 1,
+    "effect": "instant_maturity",
+    "action_id": "use_acceleration",
+    "active_seconds": 5,
+    "optional": true
+  },
+  "harvesting": {
+    "event_name": "HarvestResult",
+    "requires_mature_crop": true,
+    "requires_online": true,
+    "automatic": false,
+    "duration_seconds": {
+      "distribution": "triangular",
+      "min": 10,
+      "mode": 25,
+      "max": 45
+    }
+  },
+  "waiting": {
+    "action_id": "wait_segment",
+    "target_type": "crop_cycle",
+    "max_wait_step_seconds": 600
+  },
+  "progress_ratio": {
+    "not_planted": 0,
+    "growing": 0.25,
+    "ready": 0.8,
+    "harvested": 1
+  },
+  "completion": {
+    "condition": "tutorial_crop_harvested",
+    "event_name": "TaskComplete",
+    "next_task": null
+  }
+}

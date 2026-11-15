@@ -1,0 +1,154 @@
+{
+  "timezone": "Asia/Shanghai",
+  "availability": {
+    "templates": {
+      "weekday_evening": {
+        "weekday_windows": [
+          [
+            "19:00",
+            "23:00"
+          ]
+        ],
+        "weekend_windows": [
+          [
+            "14:00",
+            "23:00"
+          ]
+        ],
+        "weekday_budget_minutes": 150,
+        "weekend_budget_minutes": 210
+      },
+      "weekend_focus": {
+        "weekday_windows": [
+          [
+            "20:30",
+            "22:00"
+          ]
+        ],
+        "weekend_windows": [
+          [
+            "10:00",
+            "12:00"
+          ],
+          [
+            "15:00",
+            "22:00"
+          ]
+        ],
+        "weekday_budget_minutes": 45,
+        "weekend_budget_minutes": 240
+      },
+      "short_sessions": {
+        "weekday_windows": [
+          [
+            "12:00",
+            "12:30"
+          ],
+          [
+            "20:00",
+            "21:00"
+          ]
+        ],
+        "weekend_windows": [
+          [
+            "10:00",
+            "11:00"
+          ],
+          [
+            "19:00",
+            "21:00"
+          ]
+        ],
+        "weekday_budget_minutes": 45,
+        "weekend_budget_minutes": 75
+      },
+      "flexible": {
+        "weekday_windows": [
+          [
+            "10:00",
+            "12:00"
+          ],
+          [
+            "14:00",
+            "18:00"
+          ],
+          [
+            "19:00",
+            "23:00"
+          ]
+        ],
+        "weekend_windows": [
+          [
+            "10:00",
+            "12:00"
+          ],
+          [
+            "14:00",
+            "18:00"
+          ],
+          [
+            "19:00",
+            "23:00"
+          ]
+        ],
+        "weekday_budget_minutes": 200,
+        "weekend_budget_minutes": 240
+      }
+    },
+    "persona_template_weights": {
+      "explorer": [
+        0.35,
+        0.2,
+        0.1,
+        0.35
+      ],
+      "efficient": [
+        0.45,
+        0.25,
+        0.1,
+        0.2
+      ],
+      "casual": [
+        0.2,
+        0.25,
+        0.35,
+        0.2
+      ],
+      "social": [
+        0.45,
+        0.15,
+        0.05,
+        0.35
+      ]
+    },
+    "template_order": [
+      "weekday_evening",
+      "weekend_focus",
+      "short_sessions",
+      "flexible"
+    ],
+    "shift_minutes": [
+      -30,
+      -20,
+      -10,
+      0,
+      10,
+      20,
+      30
+    ],
+    "scale_distribution": "truncated_normal",
+    "scale_mean": 1,
+    "scale_std": 0.15,
+    "scale_min": 0.7,
+    "scale_max": 1.3,
+    "first_login_min_remaining_minutes": 5
+  },
+  "session_model": {
+    "duration_distribution": "triangular",
+    "min_minutes": 10,
+    "mode_minutes": 40,
+    "max_minutes": 110,
+    "engagement_intercept": 0.6,
+    "engagement_coefficient": 0.8
+  }
+}

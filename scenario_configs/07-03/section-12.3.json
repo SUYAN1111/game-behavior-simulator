@@ -1,0 +1,33 @@
+{
+  "return_login": {
+    "model": "logistic",
+    "intercept": -1.35,
+    "trait_weights": {
+      "engagement": 1.1,
+      "goal_orientation": 0.65
+    },
+    "context_weights": {
+      "has_pending_task": 0.6,
+      "recent_frustration": -0.65,
+      "is_weekend": 0.3
+    }
+  },
+  "extra_login": {
+    "model": "logistic",
+    "intercept": -2,
+    "trait_weights": {
+      "engagement": 0.9
+    },
+    "context_weights": {
+      "has_pending_task": 0.4,
+      "daily_budget_remaining_ratio": 1,
+      "recent_frustration": -0.65,
+      "sessions_completed_today": -0.65
+    }
+  },
+  "login_opportunity": {
+    "generation_unit": "availability_window",
+    "daily_probability_allocation": "independent_window_normalized",
+    "allow_multiple_sessions_per_day": true
+  }
+}

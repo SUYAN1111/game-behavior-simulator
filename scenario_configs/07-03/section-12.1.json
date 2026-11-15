@@ -1,0 +1,46 @@
+{
+  "persona_mix": {
+    "explorer": 0.3,
+    "efficient": 0.25,
+    "casual": 0.3,
+    "social": 0.15
+  },
+  "trait_sampling": {
+    "distribution": "beta",
+    "concentration": 12,
+    "means": {
+      "explorer": {
+        "engagement": 0.7,
+        "patience": 0.65,
+        "goal_orientation": 0.5,
+        "exploration_preference": 0.85,
+        "social_preference": 0.45,
+        "acceleration_preference": 0.35
+      },
+      "efficient": {
+        "engagement": 0.7,
+        "patience": 0.55,
+        "goal_orientation": 0.9,
+        "exploration_preference": 0.35,
+        "social_preference": 0.3,
+        "acceleration_preference": 0.8
+      },
+      "casual": {
+        "engagement": 0.42,
+        "patience": 0.43,
+        "goal_orientation": 0.38,
+        "exploration_preference": 0.55,
+        "social_preference": 0.42,
+        "acceleration_preference": 0.45
+      },
+      "social": {
+        "engagement": 0.65,
+        "patience": 0.6,
+        "goal_orientation": 0.5,
+        "exploration_preference": 0.45,
+        "social_preference": 0.9,
+        "acceleration_preference": 0.45
+      }
+    }
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "task_id": "T03",
+  "task_name": "首次钓鱼",
+  "prerequisite": {
+    "task_id": "T02",
+    "status": "completed"
+  },
+  "progress": {
+    "key": "fishing_step",
+    "initial_value": 0,
+    "target_value": 3,
+    "step_increment": 1
+  },
+  "steps": [
+    {
+      "step_id": "catch",
+      "from_value": 0,
+      "to_value": 1,
+      "action_id": "fishing_attempt",
+      "success_event": "TaskProgress"
+    },
+    {
+      "step_id": "return",
+      "from_value": 1,
+      "to_value": 2,
+      "duration_seconds": {
+        "distribution": "triangular",
+        "min": 20,
+        "mode": 35,
+        "max": 65
+      }
+    },
+    {
+      "step_id": "delivery",
+      "from_value": 2,
+      "to_value": 3,
+      "duration_seconds": {
+        "distribution": "triangular",
+        "min": 15,
+        "mode": 30,
+        "max": 50
+      }
+    }
+  ],
+  "catch_probability": {
+    "model": "environment_and_experience",
+    "base": 0.99,
+    "success_count_penalty": 0.075,
+    "failure_count_penalty": 0.015,
+    "experience_bonus": 0.005,
+    "experience_count_cap": 5,
+    "min_probability": 0.55,
+    "max_probability": 0.99
+  },
+  "attempt_duration_seconds": {
+    "model": "environment_and_experience",
+    "base": 30,
+    "environment_amplitude": 55,
+    "environment_growth_rate": 1.25,
+    "failure_penalty_seconds": 8,
+    "experience_reduction_seconds": 2,
+    "experience_count_cap": 5,
+    "noise": {
+      "distribution": "uniform_integer",
+      "min": -3,
+      "max": 3
+    }
+  },
+  "retry": {
+    "enabled": true,
+    "max_attempts": null,
+    "persist_attempt_history": true,
+    "require_complete_attempt": true
+  },
+  "free_fishing": {
+    "enabled": true,
+    "unlock_condition": "first_tutorial_catch_success",
+    "persists_after_task_completion": true,
+    "activity_id": "free_fishing",
+    "spot_id": "tutorial_pond",
+    "action_id": "fishing_attempt",
+    "task_id": null,
+    "shared_environment_counters": true
+  },
+  "eligible_session_actions": [
+    "advance_mainline",
+    "end_session"
+  ],
+  "optional_actions_source": "activity_registry",
+  "completion": {
+    "progress_key": "fishing_step",
+    "target_value": 3,
+    "event_name": "TaskComplete",
+    "next_task": "T04",
+    "next_task_status": "available"
+  }
+}
