@@ -1,0 +1,63 @@
+
+# Python compiled files and caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Build and packaging artifacts
+build/
+dist/
+*.egg-info/
+*.egg
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Automatically generated simulation batches
+outputs/
+data/generated/
+runs/
+artifacts/generated/
+
+# Temporary and diagnostic files
+*.tmp
+*.temp
+*.log
+*.bak
+*.swp
+*.swo
+
+# Local notebooks and interactive caches
+.ipynb_checkpoints/
+
+# Keep these under version control:
+# AGENTS.md
+# CODEX_START.md
+# README.md
+# docs/
+# configs/
+# src/
+# tests/
+# examples/ (small curated fixtures only)
